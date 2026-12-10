@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ellitonfezesse site - PLACAR!!!</title>
+  <style>
+    body {
+      margin: 8px;
+      color: #00ff00;
+      background: repeating-linear-gradient(45deg, #16003c, #16003c 12px, #300052 12px, #300052 24px);
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      cursor: crosshair;
+    }
+    a { color: #ffff00; }
+    .wrap { max-width: 980px; margin: 0 auto; border: 8px ridge #ff00ff; background: #000080; padding: 10px; box-shadow: 0 0 30px #ff00ff; }
+    .top { text-align: center; border: 5px outset yellow; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta); padding: 4px; }
+    h1 { color: yellow; text-shadow: 4px 4px red, -3px -3px lime; font-size: clamp(30px, 7vw, 66px); margin: 8px 0; }
+    .blink { animation: blink 0.8s steps(2, start) infinite; color: #ff2222; font-weight: bold; }
+    @keyframes blink { to { visibility: hidden; } }
+    .ticker { background: yellow; color: red; font-size: 22px; font-weight: bold; padding: 4px; margin: 8px 0; }
+    .columns { display: grid; grid-template-columns: 190px 1fr; gap: 10px; }
+    .box { border: 5px ridge #00ffff; padding: 8px; margin-bottom: 10px; background: #09095c; }
+    .side { background: #571078; }
+    .side h2, .box h2 { color: #ffae00; text-decoration: underline; }
+    button, select { font-family: inherit; font-size: 16px; color: yellow; background: #cc0000; border: 4px outset #ffcc00; padding: 5px; cursor: pointer; }
+    button:active { border-style: inset; }
+    .score { width: 100%; border: 4px ridge yellow; border-collapse: collapse; background: #111; text-align: center; }
+    .score th { color: #ff00ff; background: #333; font-size: 18px; }
+    .score td, .score th { border: 2px solid lime; padding: 8px 5px; }
+    .score tr:nth-child(even) { background: #292900; }
+    .number { color: yellow; font: bold 30px "Courier New", monospace; }
+    .live { color: red; font-weight: bold; }
+    .ad { text-align: center; background: #ff00ff; color: blue; font-size: 23px; padding: 8px; border: 5px dotted yellow; }
+    .counter { display: inline-block; font: bold 20px "Courier New", monospace; letter-spacing: 3px; background: black; color: lime; padding: 4px; border: 3px inset silver; }
+    .footer { text-align: center; font-size: 14px; color: #ffccff; }
+    hr { border: 0; border-top: 5px dashed yellow; }
+    @media (max-width: 640px) { .columns { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div style="font-size:13px;color:#000">✦ ✧ ✦ O MELHOR SITE DE PLACAR DA INTERNET DISCADA ✦ ✧ ✦</div>
+      <h1>⚽ Ellitonfezesse site ⚽</h1>
+      <div style="color:#000;font-weight:bold">PLACAR AO VIVO!!! (ATUALIZE A PÁGINA PRA VER SE MUDOU)</div>
+    </header>
+
+    <div class="ticker"><marquee scrollamount="9">★ BEM-VINDO AO SITE!!! ★ FUTEBOL, GRITOS E NÚMEROS TORTOS ★ NÃO ESQUEÇA DE ASSINAR O LIVRO DE VISITAS ★</marquee></div>
+
+    <div class="columns">
+      <aside>
+        <section class="box side">
+          <h2>MENU PRINCIPAL</h2>
+          <p>👉 <a href="#ao-vivo">PLACAR AO VIVO</a></p>
+          <p>👉 <a href="#proximos">PRÓXIMOS JOGOS</a></p>
+          <p>👉 <a href="#classificacao">CLASSIFICAÇÃO</a></p>
+          <hr>
+          <p class="blink">⚠️ ATENÇÃO: MUITO FUTEBOL ⚠️</p>
+          <button onclick="alert('Parabéns! Você clicou num botão.');">CLIQUE AQUI!!!</button>
+        </section>
+        <section class="box" style="text-align:center">
+          <h2>VISITANTES</h2>
+          <div class="counter" id="counter">0001842</div>
+          <p>VOCÊ É O VISITANTE Nº <span id="visitor">1842</span>!!!</p>
+          <div style="font-size:40px">🏆</div>
+          <small>Melhor visto em monitor CRT de 14 polegadas</small>
+        </section>
+        <div class="ad">🔥 SUPER PROMOÇÃO 🔥<br><span style="font-size:15px">Clique e ganhe absolutamente nada!</span><br><button onclick="alert('Você ganhou um valeu!')">GANHAR AGORA</button></div>
+      </aside>
+
+      <main>
+        <section class="box" id="ao-vivo">
+          <h2>📢 PLACAR AO VIVO 📢 <span class="live">● AO VIVASSO</span></h2>
+          <p>Escolha sua liga aqui, porque sim:</p>
+          <select aria-label="Escolha a liga"><option>BRASILEIRÃO™</option><option>CAMPEONATO DE RUA</option><option>FUTEBOL DE BOTÃO</option></select>
+          <button onclick="mudarPlacar()">ATUALIZAR PLACAR!!!</button>
+          <table class="score">
+            <thead><tr><th>HORA</th><th>TIME DA CASA</th><th>PLACAR</th><th>TIME VISITANTE</th><th>STATUS</th></tr></thead>
+            <tbody>
+              <tr><td>15:00</td><td>🔴 Flamengo</td><td class="number" id="jogo1">2 - 1</td><td>⚪ Vasco</td><td class="live">AO VIVO!</td></tr>
+              <tr><td>16:30</td><td>🟢 Palmeiras</td><td class="number" id="jogo2">0 - 0</td><td>⚫ Corinthians</td><td>INTERVALO</td></tr>
+              <tr><td>18:00</td><td>🔵 Grêmio</td><td class="number">3 - 2</td><td>🔴 Internacional</td><td>ENCERRADO</td></tr>
+              <tr><td>20:00</td><td>🟡 Santos</td><td class="number">1 - 4</td><td>🔴 São Paulo</td><td>ENCERRADO</td></tr>
+            </tbody>
+          </table>
+          <p class="blink">● ● ● A BOLA NÃO PARA (MAS O SITE PODE PARAR) ● ● ●</p>
+        </section>
+
+        <section class="box" id="proximos">
+          <h2>📅 PRÓXIMOS JOGOS!!!</h2>
+          <ol><li>Quarta, 21:00 — Qualquer FC x Outro FC</li><li>Sábado, talvez — Os Brabos x Os Outros</li><li>Domingo, 00:99 — Time A x Time B</li></ol>
+          <button onclick="document.getElementById('hora').textContent = new Date().toLocaleString('pt-BR')">VER A HORA DE AGORA</button>
+          <p>Horário atual do site: <span id="hora">não sabemos</span></p>
+        </section>
+
+        <section class="box" id="classificacao">
+          <h2>🏅 CLASSIFICAÇÃO TOTALMENTE OFICIAL</h2>
+          <table class="score"><tr><th>#</th><th>TIME</th><th>PONTOS</th></tr><tr><td>1</td><td>Time que ganhou mais</td><td>999</td></tr><tr><td>2</td><td>Seu time (talvez)</td><td>42</td></tr><tr><td>3</td><td>O último colocado</td><td>-3</td></tr></table>
+        </section>
+        <p style="text-align:center"><button onclick="document.body.style.transform='rotate(1deg)'">DEIXAR O SITE TORTO</button> <button onclick="document.body.style.transform='none'">DESTRORTAR</button></p>
+      </main>
+    </div>
+    <footer class="footer"><hr>© 1998–2026 Ellitonfezesse site — FEITO COM 💾 E MUITA FALTA DE CRITÉRIO<br>Todos os placares são inventados. Talvez. <a href="#">Voltar para o topo</a></footer>
+  </div>
+  <script>
+    function mudarPlacar() {
+      document.getElementById('jogo1').textContent = `${Math.floor(Math.random() * 5)} - ${Math.floor(Math.random() * 5)}`;
+      document.getElementById('jogo2').textContent = `${Math.floor(Math.random() * 4)} - ${Math.floor(Math.random() * 4)}`;
+      alert('PLACAR ATUALIZADO!!! (NÚMEROS ALEATÓRIOS)');
+    }
+    const visitas = 1842 + Math.floor(Math.random() * 100);
+    document.getElementById('visitor').textContent = visitas;
+    document.getElementById('counter').textContent = String(visitas).padStart(7, '0');
+  </script>
+</body>
+</html>
