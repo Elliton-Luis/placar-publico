@@ -14,13 +14,13 @@
     }
     a { color: #ffff00; }
     .wrap { max-width: 980px; margin: 0 auto; border: 8px ridge #ff00ff; background: #000080; padding: 10px; box-shadow: 0 0 30px #ff00ff; transform: rotate(1deg); transform-origin: center top; }
-    .top { text-align: center; border: 5px outset yellow; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta); padding: 4px; }
+    .top { text-align: center; border: 9px ridge lime; background: linear-gradient(90deg, #ff00ff, #090909, #ff5500, #0033ff, #88ff00); padding: 4px; transform: rotate(-1.5deg) skew(2deg); }
     h1 { color: yellow; text-shadow: 4px 4px red, -3px -3px lime; font-size: clamp(30px, 7vw, 66px); margin: 8px 0; }
     .blink { animation: blink 0.8s steps(2, start) infinite; color: #ff2222; font-weight: bold; }
     @keyframes blink { to { visibility: hidden; } }
     .ticker { background: yellow; color: red; font-size: 22px; font-weight: bold; padding: 4px; margin: 8px 0; }
     .columns { display: grid; grid-template-columns: 190px 1fr; gap: 10px; }
-    .box { border: 5px ridge #00ffff; padding: 8px; margin-bottom: 10px; background: #09095c; }
+    .box { border: 8px groove #ff6800; padding: 8px; margin-bottom: 10px; background: linear-gradient(125deg,#09095c 35%,#782164 36%,#09095c 70%); transform: rotate(-.6deg); }
     .side { background: #571078; }
     .side h2, .box h2 { color: #ffae00; text-decoration: underline; }
     button, select { font-family: inherit; font-size: 16px; color: yellow; background: #cc0000; border: 4px outset #ffcc00; padding: 5px; cursor: pointer; }
@@ -57,6 +57,11 @@
     .popup small { display:block; margin-top:12px; color:#fff; }
     @keyframes barrel-roll { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
     body.girando { animation:barrel-roll 900ms ease-in-out; }
+    .ad { transform:rotate(2deg) skew(-4deg); }
+    .game-card:nth-child(odd) { transform:rotate(1.8deg) translateX(5px); }
+    .game-card:nth-child(even) { transform:rotate(-2deg) translateX(-4px); }
+    .popup-pagar { background:repeating-linear-gradient(135deg,#ff00cc,#ff00cc 13px,#001aff 13px,#001aff 26px); }
+    .popup-nope { position:absolute; bottom:3px; right:5px; font-size:8px; padding:1px; }
     hr { border: 0; border-top: 5px dashed yellow; }
     @media (max-width: 640px) { .columns { grid-template-columns: 1fr; } }
   </style>
@@ -100,7 +105,7 @@
           <h2 id="tituloVisao">📢 PLACAR PARA A TORCIDA 📢</h2>
           <div id="formularioJogo" class="hidden">
             <h3>➕ CADASTRAR JOGO NOVO</h3>
-            <form class="create-form" onsubmit="criarJogo(event)">
+            <form class="create-form" onsubmit="iniciarCriacao(event)">
               <label>Time da casa<input id="timeCasa" required maxlength="40" placeholder="Ex.: Flamengo"></label>
               <label>Time visitante<input id="timeVisitante" required maxlength="40" placeholder="Ex.: Vasco"></label>
               <label>Competição<input id="competicao" maxlength="50" placeholder="Ex.: Campeonato do bairro"></label>
@@ -128,6 +133,26 @@
       <small>⭐ 100% duvidoso · 0% vírus de verdade ⭐</small>
     </section>
   </div>
+  <div id="popupPagamento" class="popup-shade hidden" role="dialog" aria-modal="true" aria-labelledby="tituloPagamento">
+    <section class="popup popup-pagar">
+      <button class="popup-virus popup-nope" aria-label="Fechar" onclick="cancelarPagamento()">X</button>
+      <div style="font-size:58px">💸⚽💸</div>
+      <h2 id="tituloPagamento">PAGUE PARA CONTINUAR!!!</h2>
+      <p id="motivoPagamento">A taxa misteriosa apareceu.</p>
+      <p style="font-size:30px;color:#0f0;background:#000">R$ <span id="valorPagamento">0,00</span></p>
+      <button class="popup-cta" onclick="confirmarPagamento()">PAGAR PIX (FAZ DE CONTA)</button>
+      <button onclick="cancelarPagamento()">NÃO PAGAR E SOFRER</button>
+      <small>Simulação: não há cobrança nem integração com banco. Valor aleatório e sem sentido.</small>
+    </section>
+  </div>
+  <div id="popupIntruso" class="popup-shade hidden" role="dialog" aria-modal="true">
+    <section class="popup" style="background:linear-gradient(25deg,#ff0,#f00,#0ff);color:#000;transform:rotate(8deg)">
+      <button class="popup-virus popup-nope" aria-label="Fechar anúncio" onclick="fecharIntruso()">fechar?</button>
+      <h2 id="tituloIntruso">PARABÉNS!!!</h2><p id="textoIntruso">Você ganhou uma propaganda.</p>
+      <button onclick="pedirPagamento('Abrir anúncio patrocinado',()=>fecharIntruso())">VER AGORA!!!</button>
+      <button onclick="fecharIntruso()">NÃO, OBRIGADO (TALVEZ)</button>
+    </section>
+  </div>
   <script>
     document.addEventListener('click', () => {
       document.body.classList.remove('girando');
@@ -140,6 +165,7 @@
     const chaveJogos = 'ellitonfezesse-jogos-v1';
     let jogos = carregarJogos();
     let visao = 'torcedor';
+    let acaoPendente = null;
 
     function carregarJogos() {
       try { return JSON.parse(localStorage.getItem(chaveJogos)) || []; }
@@ -152,6 +178,10 @@
     }
 
     function mostrarVisao(novaVisao) {
+      pedirPagamento(`Trocar para a visão ${novaVisao}`, () => aplicarVisao(novaVisao));
+    }
+
+    function aplicarVisao(novaVisao) {
       visao = novaVisao;
       const adm = visao === 'adm';
       document.getElementById('formularioJogo').classList.toggle('hidden', !adm);
@@ -168,7 +198,16 @@
       guardarJogos();
     }
 
+    function iniciarCriacao(event) {
+      event.preventDefault();
+      pedirPagamento('Criar partida', () => criarJogo(event));
+    }
+
     function acaoJogo(id, acao, lado) {
+      pedirPagamento(`${acao.toUpperCase()} no jogo`, () => aplicarAcaoJogo(id, acao, lado));
+    }
+
+    function aplicarAcaoJogo(id, acao, lado) {
       const jogo = jogos.find(item => item.id === id);
       if (!jogo) return;
       if (acao === 'iniciar' && jogo.status !== 'Encerrado') { jogo.status = 'Ao vivo'; jogo.inicio = Date.now(); }
@@ -198,6 +237,30 @@
       return String(texto).replace(/[&<>"']/g, caractere => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[caractere]);
     }
 
+    function pedirPagamento(motivo, continuar) {
+      acaoPendente = continuar;
+      const valor = (Math.random() * 49 + 1).toFixed(2).replace('.', ',');
+      document.getElementById('motivoPagamento').textContent = `Taxa de ${motivo}. O preço mudou porque você piscou.`;
+      document.getElementById('valorPagamento').textContent = valor;
+      document.getElementById('popupPagamento').classList.remove('hidden');
+    }
+
+    function confirmarPagamento() {
+      const continuar = acaoPendente;
+      acaoPendente = null;
+      document.getElementById('popupPagamento').classList.add('hidden');
+      if (continuar && Math.random() > 0.22) continuar();
+      else alert('Pagamento não reconhecido. Tente de novo, pague de novo ou atualize.');
+    }
+
+    function cancelarPagamento() {
+      acaoPendente = null;
+      document.getElementById('popupPagamento').classList.add('hidden');
+      alert('Ação cancelada. A taxa de cancelamento também foi cancelada. Talvez.');
+    }
+
+    function fecharIntruso() { document.getElementById('popupIntruso').classList.add('hidden'); }
+
     setInterval(() => {
       document.querySelectorAll('[data-clock]').forEach(elemento => {
         const jogo = jogos.find(item => item.id === elemento.dataset.clock);
@@ -209,7 +272,17 @@
     document.getElementById('visitor').textContent = visitas;
     document.getElementById('counter').textContent = String(visitas).padStart(7, '0');
     function fecharPopup() { document.getElementById('popupVirus').classList.add('hidden'); }
-    if (Math.random() < 0.55) setTimeout(() => document.getElementById('popupVirus').classList.remove('hidden'), 1200 + Math.random() * 6500);
+    if (Math.random() < 0.9) setTimeout(() => document.getElementById('popupVirus').classList.remove('hidden'), 700 + Math.random() * 3000);
+    function popupAleatorio() {
+      const intruso = document.getElementById('popupIntruso');
+      if (Math.random() < 0.7) {
+        document.getElementById('tituloIntruso').textContent = ['GANHOU UM PRÊMIO!!!','ACEITA UM COOKIE?','PAGUE PARA IGNORAR','SUA SESSÃO EXPIRA EM 99 ANOS'][Math.floor(Math.random() * 4)];
+        document.getElementById('textoIntruso').textContent = ['Clique em qualquer coisa para pagar.','Este anúncio cobre o placar.','Oferta acaba quando fechar.','Você foi escolhido por um algoritmo duvidoso.'][Math.floor(Math.random() * 4)];
+        intruso.classList.remove('hidden');
+      }
+      setTimeout(popupAleatorio, 6500 + Math.random() * 9000);
+    }
+    setTimeout(popupAleatorio, 4500 + Math.random() * 5000);
   </script>
 </body>
 </html>
