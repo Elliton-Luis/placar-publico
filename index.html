@@ -34,6 +34,20 @@
     .ad { text-align: center; background: #ff00ff; color: blue; font-size: 23px; padding: 8px; border: 5px dotted yellow; }
     .counter { display: inline-block; font: bold 20px "Courier New", monospace; letter-spacing: 3px; background: black; color: lime; padding: 4px; border: 3px inset silver; }
     .footer { text-align: center; font-size: 14px; color: #ffccff; }
+    .view-switch { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px 0; }
+    .view-switch button.active { background:#008000; border-style:inset; }
+    .game-card { border:4px ridge #ff0; background:#101044; margin:10px 0; padding:10px; }
+    .game-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:#0ff; font-weight:bold; }
+    .game-score { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; font-size:20px; text-align:center; margin:12px 0; }
+    .game-score strong { color:#ff0; font:bold 38px "Courier New",monospace; }
+    .game-clock { color:#ff0; font:bold 24px "Courier New",monospace; }
+    .admin-controls { border-top:2px dashed #f0f; padding-top:8px; }
+    .admin-controls button { margin:3px; }
+    input { font:inherit; padding:6px; max-width:100%; }
+    .create-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; align-items:end; }
+    .create-form label { display:grid; gap:3px; }
+    .empty { text-align:center; color:#ff0; padding:15px; }
+    .hidden { display:none !important; }
     hr { border: 0; border-top: 5px dashed yellow; }
     @media (max-width: 640px) { .columns { grid-template-columns: 1fr; } }
   </style>
@@ -43,7 +57,7 @@
     <header class="top">
       <div style="font-size:13px;color:#000">✦ ✧ ✦ O MELHOR SITE DE PLACAR DA INTERNET DISCADA ✦ ✧ ✦</div>
       <h1>⚽ Ellitonfezesse site ⚽</h1>
-      <div style="color:#000;font-weight:bold">PLACAR AO VIVO!!! (ATUALIZE A PÁGINA PRA VER SE MUDOU)</div>
+      <div style="color:#000;font-weight:bold">PLACAR AO VIVO!!! ATUALIZAÇÃO NA HORA (SE O NAVEGADOR AJUDAR)</div>
     </header>
 
     <div class="ticker"><marquee scrollamount="9">★ BEM-VINDO AO SITE!!! ★ FUTEBOL, GRITOS E NÚMEROS TORTOS ★ NÃO ESQUEÇA DE ASSINAR O LIVRO DE VISITAS ★</marquee></div>
@@ -52,9 +66,8 @@
       <aside>
         <section class="box side">
           <h2>MENU PRINCIPAL</h2>
-          <p>👉 <a href="#ao-vivo">PLACAR AO VIVO</a></p>
-          <p>👉 <a href="#proximos">PRÓXIMOS JOGOS</a></p>
-          <p>👉 <a href="#classificacao">CLASSIFICAÇÃO</a></p>
+          <p>👉 <a href="#ao-vivo" onclick="mostrarVisao('torcedor')">VISÃO DO TORCEDOR</a></p>
+          <p>👉 <a href="#ao-vivo" onclick="mostrarVisao('adm')">VISÃO DO ADM</a></p>
           <hr>
           <p class="blink">⚠️ ATENÇÃO: MUITO FUTEBOL ⚠️</p>
           <button onclick="alert('Parabéns! Você clicou num botão.');">CLIQUE AQUI!!!</button>
@@ -70,33 +83,23 @@
       </aside>
 
       <main>
+        <div class="view-switch" aria-label="Escolher visão">
+          <button id="tabTorcedor" class="active" onclick="mostrarVisao('torcedor')">👀 VISÃO DO TORCEDOR</button>
+          <button id="tabAdm" onclick="mostrarVisao('adm')">🛠️ VISÃO DO ADM</button>
+        </div>
         <section class="box" id="ao-vivo">
-          <h2>📢 PLACAR AO VIVO 📢 <span class="live">● AO VIVASSO</span></h2>
-          <p>Escolha sua liga aqui, porque sim:</p>
-          <select aria-label="Escolha a liga"><option>BRASILEIRÃO™</option><option>CAMPEONATO DE RUA</option><option>FUTEBOL DE BOTÃO</option></select>
-          <button onclick="mudarPlacar()">ATUALIZAR PLACAR!!!</button>
-          <table class="score">
-            <thead><tr><th>HORA</th><th>TIME DA CASA</th><th>PLACAR</th><th>TIME VISITANTE</th><th>STATUS</th></tr></thead>
-            <tbody>
-              <tr><td>15:00</td><td>🔴 Flamengo</td><td class="number" id="jogo1">2 - 1</td><td>⚪ Vasco</td><td class="live">AO VIVO!</td></tr>
-              <tr><td>16:30</td><td>🟢 Palmeiras</td><td class="number" id="jogo2">0 - 0</td><td>⚫ Corinthians</td><td>INTERVALO</td></tr>
-              <tr><td>18:00</td><td>🔵 Grêmio</td><td class="number">3 - 2</td><td>🔴 Internacional</td><td>ENCERRADO</td></tr>
-              <tr><td>20:00</td><td>🟡 Santos</td><td class="number">1 - 4</td><td>🔴 São Paulo</td><td>ENCERRADO</td></tr>
-            </tbody>
-          </table>
-          <p class="blink">● ● ● A BOLA NÃO PARA (MAS O SITE PODE PARAR) ● ● ●</p>
-        </section>
-
-        <section class="box" id="proximos">
-          <h2>📅 PRÓXIMOS JOGOS!!!</h2>
-          <ol><li>Quarta, 21:00 — Qualquer FC x Outro FC</li><li>Sábado, talvez — Os Brabos x Os Outros</li><li>Domingo, 00:99 — Time A x Time B</li></ol>
-          <button onclick="document.getElementById('hora').textContent = new Date().toLocaleString('pt-BR')">VER A HORA DE AGORA</button>
-          <p>Horário atual do site: <span id="hora">não sabemos</span></p>
-        </section>
-
-        <section class="box" id="classificacao">
-          <h2>🏅 CLASSIFICAÇÃO TOTALMENTE OFICIAL</h2>
-          <table class="score"><tr><th>#</th><th>TIME</th><th>PONTOS</th></tr><tr><td>1</td><td>Time que ganhou mais</td><td>999</td></tr><tr><td>2</td><td>Seu time (talvez)</td><td>42</td></tr><tr><td>3</td><td>O último colocado</td><td>-3</td></tr></table>
+          <h2 id="tituloVisao">📢 PLACAR PARA A TORCIDA 📢</h2>
+          <div id="formularioJogo" class="hidden">
+            <h3>➕ CADASTRAR JOGO NOVO</h3>
+            <form class="create-form" onsubmit="criarJogo(event)">
+              <label>Time da casa<input id="timeCasa" required maxlength="40" placeholder="Ex.: Flamengo"></label>
+              <label>Time visitante<input id="timeVisitante" required maxlength="40" placeholder="Ex.: Vasco"></label>
+              <label>Competição<input id="competicao" maxlength="50" placeholder="Ex.: Campeonato do bairro"></label>
+              <button type="submit">CRIAR PARTIDA!!!</button>
+            </form>
+          </div>
+          <div id="listaJogos"></div>
+          <p class="blink">● ● ● A BOLA NÃO PARA (O RELÓGIO TAMBÉM NÃO) ● ● ●</p>
         </section>
         <p style="text-align:center"><button onclick="document.body.style.transform='rotate(1deg)'">DEIXAR O SITE TORTO</button> <button onclick="document.body.style.transform='none'">DESTRORTAR</button></p>
       </main>
@@ -104,11 +107,74 @@
     <footer class="footer"><hr>© 1998–2026 Ellitonfezesse site — FEITO COM 💾 E MUITA FALTA DE CRITÉRIO<br>Todos os placares são inventados. Talvez. <a href="#">Voltar para o topo</a></footer>
   </div>
   <script>
-    function mudarPlacar() {
-      document.getElementById('jogo1').textContent = `${Math.floor(Math.random() * 5)} - ${Math.floor(Math.random() * 5)}`;
-      document.getElementById('jogo2').textContent = `${Math.floor(Math.random() * 4)} - ${Math.floor(Math.random() * 4)}`;
-      alert('PLACAR ATUALIZADO!!! (NÚMEROS ALEATÓRIOS)');
+    const chaveJogos = 'ellitonfezesse-jogos-v1';
+    let jogos = carregarJogos();
+    let visao = 'torcedor';
+
+    function carregarJogos() {
+      try { return JSON.parse(localStorage.getItem(chaveJogos)) || []; }
+      catch { return []; }
     }
+
+    function guardarJogos() {
+      localStorage.setItem(chaveJogos, JSON.stringify(jogos));
+      desenharJogos();
+    }
+
+    function mostrarVisao(novaVisao) {
+      visao = novaVisao;
+      const adm = visao === 'adm';
+      document.getElementById('formularioJogo').classList.toggle('hidden', !adm);
+      document.getElementById('tabAdm').classList.toggle('active', adm);
+      document.getElementById('tabTorcedor').classList.toggle('active', !adm);
+      document.getElementById('tituloVisao').textContent = adm ? '🛠️ PAINEL DO ADM — MANDE NO JOGO 🛠️' : '📢 PLACAR PARA A TORCIDA 📢';
+      desenharJogos();
+    }
+
+    function criarJogo(event) {
+      event.preventDefault();
+      jogos.unshift({ id: Date.now().toString(), casa: document.getElementById('timeCasa').value.trim(), visitante: document.getElementById('timeVisitante').value.trim(), competicao: document.getElementById('competicao').value.trim() || 'JOGO SEM NOME', golsCasa: 0, golsVisitante: 0, status: 'Agendado', segundos: 0, inicio: null });
+      event.target.reset();
+      guardarJogos();
+    }
+
+    function acaoJogo(id, acao, lado) {
+      const jogo = jogos.find(item => item.id === id);
+      if (!jogo) return;
+      if (acao === 'iniciar' && jogo.status !== 'Encerrado') { jogo.status = 'Ao vivo'; jogo.inicio = Date.now(); }
+      if (acao === 'pausar' && jogo.status === 'Ao vivo') { jogo.segundos += Math.floor((Date.now() - jogo.inicio) / 1000); jogo.inicio = null; jogo.status = 'Pausado'; }
+      if (acao === 'encerrar') { if (jogo.status === 'Ao vivo') jogo.segundos += Math.floor((Date.now() - jogo.inicio) / 1000); jogo.inicio = null; jogo.status = 'Encerrado'; }
+      if (acao === 'gol') jogo[lado === 'casa' ? 'golsCasa' : 'golsVisitante'] += 1;
+      if (acao === 'tirarGol' && jogo[lado === 'casa' ? 'golsCasa' : 'golsVisitante'] > 0) jogo[lado === 'casa' ? 'golsCasa' : 'golsVisitante'] -= 1;
+      if (acao === 'remover' && confirm('Apagar esta partida e seu placar?')) jogos = jogos.filter(item => item.id !== id);
+      guardarJogos();
+    }
+
+    function tempoDoJogo(jogo) {
+      const segundos = jogo.segundos + (jogo.status === 'Ao vivo' && jogo.inicio ? Math.floor((Date.now() - jogo.inicio) / 1000) : 0);
+      return `${String(Math.floor(segundos / 60)).padStart(2, '0')}:${String(segundos % 60).padStart(2, '0')}`;
+    }
+
+    function desenharJogos() {
+      const lista = document.getElementById('listaJogos');
+      if (!jogos.length) { lista.innerHTML = '<p class="empty">Ainda não há jogos. O adm pode criar o primeiro! ⚽</p>'; return; }
+      lista.innerHTML = jogos.map(jogo => {
+        const controles = visao === 'adm' ? `<div class="admin-controls"><button onclick="acaoJogo('${jogo.id}','iniciar')">▶ INICIAR / CONTINUAR</button><button onclick="acaoJogo('${jogo.id}','pausar')">⏸ PAUSAR</button><button onclick="acaoJogo('${jogo.id}','encerrar')">⏹ ENCERRAR</button><br><button onclick="acaoJogo('${jogo.id}','gol','casa')">⚽ + GOL ${escapar(jogo.casa)}</button><button onclick="acaoJogo('${jogo.id}','tirarGol','casa')">− GOL CASA</button><button onclick="acaoJogo('${jogo.id}','gol','visitante')">⚽ + GOL ${escapar(jogo.visitante)}</button><button onclick="acaoJogo('${jogo.id}','tirarGol','visitante')">− GOL VISITANTE</button><button onclick="acaoJogo('${jogo.id}','remover')">🗑 APAGAR JOGO</button></div>` : '';
+        return `<article class="game-card"><div class="game-head"><span>${escapar(jogo.competicao)}</span><span class="${jogo.status === 'Ao vivo' ? 'live' : ''}">${jogo.status === 'Ao vivo' ? '● ' : ''}${jogo.status.toUpperCase()}</span></div><div class="game-score"><span>${escapar(jogo.casa)}</span><strong>${jogo.golsCasa} - ${jogo.golsVisitante}</strong><span>${escapar(jogo.visitante)}</span></div><div style="text-align:center">TEMPO: <span class="game-clock" data-clock="${jogo.id}">${tempoDoJogo(jogo)}</span></div>${controles}</article>`;
+      }).join('');
+    }
+
+    function escapar(texto) {
+      return String(texto).replace(/[&<>"']/g, caractere => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[caractere]);
+    }
+
+    setInterval(() => {
+      document.querySelectorAll('[data-clock]').forEach(elemento => {
+        const jogo = jogos.find(item => item.id === elemento.dataset.clock);
+        if (jogo) elemento.textContent = tempoDoJogo(jogo);
+      });
+    }, 1000);
+    desenharJogos();
     const visitas = 1842 + Math.floor(Math.random() * 100);
     document.getElementById('visitor').textContent = visitas;
     document.getElementById('counter').textContent = String(visitas).padStart(7, '0');
