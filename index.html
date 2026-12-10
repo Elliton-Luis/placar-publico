@@ -13,7 +13,7 @@
       cursor: crosshair;
     }
     a { color: #ffff00; }
-    .wrap { max-width: 980px; margin: 0 auto; border: 8px ridge #ff00ff; background: #000080; padding: 10px; box-shadow: 0 0 30px #ff00ff; }
+    .wrap { max-width: 980px; margin: 0 auto; border: 8px ridge #ff00ff; background: #000080; padding: 10px; box-shadow: 0 0 30px #ff00ff; transform: rotate(1deg); transform-origin: center top; }
     .top { text-align: center; border: 5px outset yellow; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta); padding: 4px; }
     h1 { color: yellow; text-shadow: 4px 4px red, -3px -3px lime; font-size: clamp(30px, 7vw, 66px); margin: 8px 0; }
     .blink { animation: blink 0.8s steps(2, start) infinite; color: #ff2222; font-weight: bold; }
@@ -48,6 +48,13 @@
     .create-form label { display:grid; gap:3px; }
     .empty { text-align:center; color:#ff0; padding:15px; }
     .hidden { display:none !important; }
+    .popup-shade { position:fixed; inset:0; z-index:99; display:grid; place-items:center; padding:15px; background:rgba(0,0,0,.78); }
+    .popup { position:relative; width:min(430px, 100%); padding:26px 18px 20px; text-align:center; color:#ff0; background:linear-gradient(135deg,#ff00cc,#1616a5 45%,#00a500); border:9px ridge #ff0; box-shadow:12px 12px 0 #f00, 0 0 35px #f0f; transform:rotate(-3deg); }
+    .popup h2 { margin:8px 24px 12px; color:#ff0; font-size:clamp(24px,7vw,34px); text-shadow:3px 3px red; }
+    .popup-virus { position:absolute; top:-23px; right:-22px; width:58px; height:58px; padding:2px; background:#fff; border:5px outset #f00; border-radius:50%; cursor:pointer; }
+    .popup-virus svg { display:block; width:100%; height:100%; }
+    .popup-cta { font-size:23px; padding:10px 20px; }
+    .popup small { display:block; margin-top:12px; color:#fff; }
     hr { border: 0; border-top: 5px dashed yellow; }
     @media (max-width: 640px) { .columns { grid-template-columns: 1fr; } }
   </style>
@@ -101,10 +108,23 @@
           <div id="listaJogos"></div>
           <p class="blink">● ● ● A BOLA NÃO PARA (O RELÓGIO TAMBÉM NÃO) ● ● ●</p>
         </section>
-        <p style="text-align:center"><button onclick="document.body.style.transform='rotate(1deg)'">DEIXAR O SITE TORTO</button> <button onclick="document.body.style.transform='none'">DESTRORTAR</button></p>
       </main>
     </div>
     <footer class="footer"><hr>© 1998–2026 Ellitonfezesse site — FEITO COM 💾 E MUITA FALTA DE CRITÉRIO<br>Todos os placares são inventados. Talvez. <a href="#">Voltar para o topo</a></footer>
+  </div>
+  <div id="popupVirus" class="popup-shade hidden" role="dialog" aria-modal="true" aria-labelledby="tituloPopup">
+    <section class="popup">
+      <button class="popup-virus" aria-label="Fechar pop-up" title="Fechar" onclick="fecharPopup()">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Imagem de um vírus">
+          <g stroke="#690000" stroke-width="7" stroke-linecap="round"><path d="M50 4v15M50 81v15M4 50h15M81 50h15M17 17l11 11M72 72l11 11M83 17 72 28M28 72 17 83"/><path d="m43 8 7-6 7 6m-7 84 7 6 7-6M8 43l-6 7 6 7m84-7 6 7-6 7"/></g>
+          <circle cx="50" cy="50" r="31" fill="#f22" stroke="#690000" stroke-width="6"/><circle cx="39" cy="43" r="5" fill="#fff"/><circle cx="61" cy="43" r="5" fill="#fff"/><path d="M37 61q13 13 26 0" fill="none" stroke="#690000" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="27" r="4" fill="#ff0"/><circle cx="27" cy="57" r="4" fill="#ff0"/><circle cx="70" cy="58" r="4" fill="#ff0"/>
+        </svg>
+      </button>
+      <div style="font-size:58px" aria-hidden="true">🦠</div>
+      <h2 id="tituloPopup">Virus solteiros a 5km de você</h2>
+      <button class="popup-cta" onclick="alert('Clique suspeito detectado! O vírus era só um desenho 😈')">CLIQUE AQUI</button>
+      <small>⭐ 100% duvidoso · 0% vírus de verdade ⭐</small>
+    </section>
   </div>
   <script>
     const chaveJogos = 'ellitonfezesse-jogos-v1';
@@ -178,6 +198,8 @@
     const visitas = 1842 + Math.floor(Math.random() * 100);
     document.getElementById('visitor').textContent = visitas;
     document.getElementById('counter').textContent = String(visitas).padStart(7, '0');
+    function fecharPopup() { document.getElementById('popupVirus').classList.add('hidden'); }
+    if (Math.random() < 0.55) setTimeout(() => document.getElementById('popupVirus').classList.remove('hidden'), 1200 + Math.random() * 6500);
   </script>
 </body>
 </html>
