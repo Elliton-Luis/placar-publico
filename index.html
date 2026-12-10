@@ -55,6 +55,8 @@
     .popup-virus svg { display:block; width:100%; height:100%; }
     .popup-cta { font-size:23px; padding:10px 20px; }
     .popup small { display:block; margin-top:12px; color:#fff; }
+    @keyframes barrel-roll { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    body.girando { animation:barrel-roll 900ms ease-in-out; }
     hr { border: 0; border-top: 5px dashed yellow; }
     @media (max-width: 640px) { .columns { grid-template-columns: 1fr; } }
   </style>
@@ -127,6 +129,14 @@
     </section>
   </div>
   <script>
+    document.addEventListener('click', () => {
+      document.body.classList.remove('girando');
+      void document.body.offsetWidth;
+      document.body.classList.add('girando');
+    }, true);
+    document.body.addEventListener('animationend', evento => {
+      if (evento.animationName === 'barrel-roll') document.body.classList.remove('girando');
+    });
     const chaveJogos = 'ellitonfezesse-jogos-v1';
     let jogos = carregarJogos();
     let visao = 'torcedor';
